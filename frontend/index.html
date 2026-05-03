@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Lab - The Future of Speech Synthesis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .landing-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.1) 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-btns .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 100px;
+        }
+
+        .massive-orb {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px; height: 500px;
+            background: radial-gradient(circle at center, rgba(124, 58, 237, 0.1), transparent 60%);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            animation: breatheOrb 8s infinite ease-in-out;
+        }
+
+        @keyframes breatheOrb {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 5rem 10%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-card {
+            padding: 2.5rem;
+            background: rgba(20, 20, 35, 0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+
+        .feature-icon {
+            width: 60px; height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(37, 99, 235, 0.2));
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .feature-card p { color: var(--text-muted); line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="landing-mesh"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <nav id="main-nav">
+        <a href="index.html" class="logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs>
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+            Voice Lab
+        </a>
+        <div class="nav-links">
+            <a href="auth.html" class="btn btn-glow" style="padding: 0.6rem 1.5rem;">Get Started</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="massive-orb"></div>
+            <div class="hero-content animate-slide-up stagger-1">
+                <div class="spinner-orb" style="width: 70px; height: 70px; margin-bottom: 2rem;"></div>
+                <h1>Synthesize <br><span class="text-gradient">Reality</span></h1>
+                <p>Advanced AI-powered Text-to-Speech and zero-shot Voice Cloning. Experience the next generation of neural audio processing.</p>
+                <div class="hero-btns animate-slide-up stagger-2">
+                    <a href="auth.html" class="btn btn-glow">Launch App</a>
+                    <a href="#features" class="btn btn-outline" style="border-radius: 100px;">Explore Tech</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="feature-grid">
+            <div class="feature-card animate-slide-up stagger-1">
+                <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></div>
+                <h3>Neural TTS</h3>
+                <p>Generate highly realistic speech using state-of-the-art transformer models with incredible emotional range.</p>
+            </div>
+            <div class="feature-card animate-slide-up stagger-2">
+                <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+                <h3>Zero-Shot Cloning</h3>
+                <p>Instantly mimic any voice from just a 3-second reference audio clip. Powered by the F5-TTS architecture.</p>
+            </div>
+            <div class="feature-card animate-slide-up stagger-3">
+                <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                <h3>Real-time Processing</h3>
+                <p>Leverage our dedicated GPU backend infrastructure for blazing-fast inference times and high throughput.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/particles.js"></script>
+    <script>
+        // Reveal elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.animationPlayState = 'paused';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

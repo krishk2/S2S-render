@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Environment Variables
+.env
+
+# Audio files
+*.wav
+*.mp3
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Backend specific
+backend/__pycache__/
+backend/routers/__pycache__/
+backend/services/__pycache__/
+
+# Frontend
+node_modules/
+.DS_Store
